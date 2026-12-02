@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #f6f7f5;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef1ed;
+    --border-subtle: rgba(15, 23, 20, 0.1);
+    --text-primary: #0d1512;
+    --text-secondary: #4a5952;
+    --grid-line: rgba(16, 185, 129, 0.08);
+  }
+
+  .dark {
+    --bg-primary: #070b09;
+    --bg-surface: #0d1411;
+    --bg-elevated: #131d19;
+    --border-subtle: rgba(52, 211, 153, 0.14);
+    --text-primary: #edf3f0;
+    --text-secondary: #8fa399;
+    --grid-line: rgba(16, 185, 129, 0.07);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.telemetry-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.telemetry-dots {
+  background-image: radial-gradient(var(--grid-line) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
